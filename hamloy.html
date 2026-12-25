@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAMLOY - Digital Life AI</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+}
+
+header {
+  background: #17243a;
+  padding: 20px;
+  text-align: center;
+  border-bottom: 1px solid #287bce;
+}
+
+.logo {
+  color: #36c5ff;
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+header p { color: #a9c5df; }
+
+main {
+  max-width: 650px;
+  margin: auto;
+  padding: 20px;
+}
+
+.welcome {
+  text-align: center;
+  padding: 25px 10px;
+}
+
+.welcome h2 { color: #36c5ff; }
+
+#chat {
+  min-height: 300px;
+  max-height: 55vh;
+  overflow-y: auto;
+  padding: 15px;
+  background: #17243a;
+  border-radius: 14px;
+}
+
+.message {
+  padding: 13px;
+  border-radius: 12px;
+  margin: 12px 0;
+  max-width: 85%;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.bot {
+  background: #243c5a;
+  margin-right: auto;
+}
+
+.user {
+  background: #087ebd;
+  margin-left: auto;
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #426080;
+  background: #1c2b43;
+  color: white;
+  font-size: 16px;
+}
+
+button {
+  padding: 13px 17px;
+  border: none;
+  border-radius: 10px;
+  background: #168bd2;
+  color: white;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  color: #8da3ba;
+  padding: 25px;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">HAMLOY</div>
+  <p>Digital Life Intelligence</p>
+</header>
+
+<main>
+  <section class="welcome">
+    <h2>Hello! I'm HAMLOY.</h2>
+    <p>Your intelligent companion in the Digital Life ecosystem.</p>
+  </section>
+
+  <div id="chat" aria-live="polite">
+    <div class="message bot">
+      Welcome! 👋 I'm HAMLOY. What would you like us to explore today?
+    </div>
+  </div>
+
+  <div class="controls">
+    <input id="message" type="text"
+      placeholder="Message HAMLOY..."
+      autocomplete="off">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</main>
+
+<footer>
+  DIGITAL LIFE © 2026<br>
+  Imagine. Create. Connect. Evolve.
+</footer>
+
+<script>
+function sendMessage() {
+  const input = document.getElementById("message");
+  const chat = document.getElementById("chat");
+  const message = input.value.trim();
+
+  if (!message) return;
+
+  const userMessage = document.createElement("div");
+  userMessage.className = "message user";
+  userMessage.textContent = message;
+  chat.appendChild(userMessage);
+
+  input.value = "";
+
+  const reply = document.createElement("div");
+  reply.className = "message bot";
+  reply.textContent =
+    "Thank you for your message! I'm HAMLOY, and my real AI intelligence connection is our next development milestone. 🚀";
+  chat.appendChild(reply);
+
+  chat.scrollTop = chat.scrollHeight;
+  input.focus();
+}
+
+document.getElementById("message").addEventListener("keydown",
+  function(event) {
+    if (event.key === "Enter") sendMessage();
+  }
+);
+</script>
+
+</body>
+</html>
