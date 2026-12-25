@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a1020">
+<title>Digital Life One — Prototype</title>
+<style>
+:root{--bg:#080e1c;--panel:#101a2d;--panel2:#14223a;--line:#263854;--text:#eef4ff;--muted:#9aabc5;--blue:#56a8ff;--cyan:#67e0e8;--gold:#d8bd78;--good:#55d6a1;--danger:#ff8c9b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#152b4d 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:250px 1fr}
+.sidebar{border-right:1px solid var(--line);background:#091323eF;padding:24px 16px;display:flex;flex-direction:column;gap:25px}
+.brand{display:flex;align-items:center;gap:11px;padding:0 9px}.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#66d9ed,#397ce8 65%,#a6c8ff);display:grid;place-items:center;color:#061226;font-weight:900;font-size:20px;box-shadow:0 0 28px #4c9eff44}.brand strong{display:block;letter-spacing:.04em}.brand small{color:var(--muted);font-size:10px;letter-spacing:.18em}
+.navlabel{font-size:10px;color:#7185a3;letter-spacing:.16em;padding:0 12px;text-transform:uppercase}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#aebdd2;padding:12px;border-radius:11px;text-align:left;display:flex;gap:12px;align-items:center}.nav button:hover,.nav button.active{background:#1a3150;color:white}.nav .ico{width:21px;text-align:center;color:var(--cyan)}.sidebar-foot{margin-top:auto;border:1px solid var(--line);background:#101d31;border-radius:14px;padding:13px}.sidebar-foot small{color:var(--muted)}
+main{padding:28px clamp(18px,4vw,55px);max-width:1450px;width:100%;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px;gap:15px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.18em;text-transform:uppercase}.topbar h1{font-size:clamp(24px,3vw,34px);margin:4px 0 0}.avatar{width:40px;height:40px;border:1px solid #45658d;border-radius:50%;display:grid;place-items:center;background:#1a3150;font-weight:700}
+.view{display:none}.view.active{display:block}.hero{border:1px solid #345477;border-radius:22px;padding:clamp(22px,4vw,38px);background:linear-gradient(115deg,#142b49,#10203a 55%,#132d45);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #7bcaff33;border-radius:50%;right:-50px;top:-90px;box-shadow:0 0 0 28px #7bcaff0a,0 0 0 58px #7bcaff08}.hero h2{font-size:clamp(25px,4vw,40px);line-height:1.12;max-width:650px;margin:10px 0}.hero p{color:#b8c9df;max-width:620px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.primary,.secondary{border-radius:10px;padding:11px 16px;border:1px solid transparent;font-weight:650}.primary{background:linear-gradient(120deg,#65dce9,#64a8ff);color:#071427}.secondary{background:#172b46;color:#e9f3ff;border-color:#3b5879}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:18px 0}.card{background:linear-gradient(145deg,#111e33,#0e192b);border:1px solid var(--line);border-radius:16px;padding:19px}.card h3{margin:7px 0 4px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}.stat{font-size:25px;font-weight:750;margin-top:12px}.card-icon{font-size:22px;color:var(--cyan)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 12px}.section-head h2{margin:0;font-size:19px}.muted{color:var(--muted)}.two{display:grid;grid-template-columns:1.25fr .75fr;gap:15px}.identity{display:flex;gap:15px;align-items:center}.idcircle{width:58px;height:58px;border-radius:18px;background:linear-gradient(135deg,#264e77,#17263e);display:grid;place-items:center;font-size:25px}.pill{font-size:11px;padding:4px 8px;border-radius:30px;background:#163b38;color:#7de4bc;display:inline-block}.chatbox{height:min(52vh,480px);min-height:300px;overflow:auto;border:1px solid var(--line);border-radius:15px;padding:17px;background:#0b1526}.msg{max-width:82%;padding:12px 14px;border-radius:14px;margin:10px 0;white-space:pre-wrap}.bot{background:#172944;border:1px solid #2c4564}.user{background:#24518a;margin-left:auto}.composer{display:flex;gap:9px;margin-top:12px}.composer input,.field input,.field textarea{width:100%;background:#0a1424;border:1px solid #31445f;color:var(--text);border-radius:10px;padding:12px;outline:none}.composer input:focus,.field input:focus,.field textarea:focus{border-color:var(--blue)}.composer button{min-width:82px}.field{display:grid;gap:7px;margin:14px 0}.field label{color:#b8c8dc;font-size:13px}.memory-item,.setting{display:flex;justify-content:space-between;gap:15px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.memory-item:last-child,.setting:last-child{border:0}.smallbtn{border:1px solid #405a7b;color:#dceaff;background:#172a43;border-radius:8px;padding:7px 10px}.notice{border:1px solid #6a5934;background:#332b1b;color:#ecd69e;padding:12px 14px;border-radius:11px;font-size:13px;margin-top:15px}.welcome{max-width:510px;margin:5vh auto;background:#101d31;border:1px solid var(--line);padding:28px;border-radius:20px}.welcome h1{margin:10px 0 3px}.welcome .brand{padding:0}.welcome .primary{width:100%;margin-top:10px}.welcome a{color:var(--cyan);cursor:pointer}.footer{color:#7286a3;font-size:11px;margin-top:28px;text-align:center}
+@media(max-width:850px){.app{grid-template-columns:1fr}.sidebar{position:sticky;top:0;z-index:5;border-right:0;border-bottom:1px solid var(--line);padding:11px 12px;gap:10px}.brand{padding:0 5px}.navlabel,.sidebar-foot{display:none}.nav{display:flex;overflow-x:auto}.nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.nav .ico{display:none}main{padding:20px 15px}.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.topbar{margin-bottom:18px}.hero{border-radius:17px}.msg{max-width:94%}}
+</style>
+</head>
+<body>
+<div id="welcome" class="welcome">
+  <div class="brand"><div class="logo">D</div><div><strong>DIGITAL LIFE</strong><small>ONE · YOUR DIGITAL WORLD</small></div></div>
+  <div style="margin-top:32px" class="eyebrow">A new digital beginning</div>
+  <h1>One identity.<br>One intelligent experience.</h1>
+  <p class="muted">Meet your first Digital Life environment: a personal identity dashboard and AI assistant prototype.</p>
+  <div class="field"><label for="displayName">Your display name</label><input id="displayName" placeholder="Enter your name" autocomplete="name"></div>
+  <button class="primary" onclick="enterApp()">Enter prototype →</button>
+  <p class="muted" style="font-size:12px;margin-top:14px">Prototype mode: this demo stores your display name and sample preferences only in this browser.</p>
+</div>
+<div id="application" class="app" hidden>
+<aside class="sidebar">
+  <div class="brand"><div class="logo">D</div><div><strong>DIGITAL LIFE</strong><small>ONE · PROTOTYPE</small></div></div>
+  <div><div class="navlabel">Workspace</div><nav class="nav">
+    <button class="active" data-view="home"><span class="ico">⌂</span>Overview</button>
+    <button data-view="ai"><span class="ico">✧</span>AI Assistant</button>
+    <button data-view="identity"><span class="ico">◎</span>My Identity</button>
+    <button data-view="memory"><span class="ico">◇</span>Memory Centre</button>
+    <button data-view="settings"><span class="ico">⚙</span>Settings</button>
+  </nav></div>
+  <div class="sidebar-foot"><div class="eyebrow">Prototype status</div><strong>Foundation preview</strong><br><small>Local demo · Not a live account</small></div>
+</aside>
+<main>
+  <header class="topbar"><div><div class="eyebrow">Your personal digital environment</div><h1 id="pageTitle">Overview</h1></div><div class="avatar" id="avatar">D</div></header>
+  <section class="view active" id="home">
+    <div class="hero"><div class="eyebrow">Welcome to Digital Life One</div><h2 id="greeting">Your digital world starts here.</h2><p>A connected experience for your digital identity, personal intelligence and future services. This is the first interface prototype of the wider Digital Life ecosystem.</p><div class="actions"><button class="primary" onclick="showView('ai')">Talk to Digital Life AI ↗</button><button class="secondary" onclick="showView('identity')">View my identity</button></div></div>
+    <div class="grid">
+      <div class="card"><div class="card-icon">◎</div><h3>Digital identity</h3><p>Your proposed unique ecosystem identity.</p><div class="stat" style="font-size:18px" id="shortId">DL-000001</div></div>
+      <div class="card"><div class="card-icon">✧</div><h3>AI assistant</h3><p>Your intelligent companion interface.</p><div class="stat">Ready to explore</div></div>
+      <div class="card"><div class="card-icon">◇</div><h3>Memory centre</h3><p>Review demo preferences stored locally.</p><div class="stat" id="memoryCount">0 items</div></div>
+    </div>
+    <div class="section-head"><h2>Your workspace</h2><span class="muted" style="font-size:12px">Prototype shortcuts</span></div>
+    <div class="two"><div class="card"><h3>Start a conversation</h3><p>Explore the AI interface and send a sample message.</p><button class="secondary" style="margin-top:14px" onclick="showView('ai')">Open AI assistant</button></div><div class="card"><h3>Identity and privacy</h3><p>See your profile and the current prototype limitations.</p><button class="secondary" style="margin-top:14px" onclick="showView('settings')">Review settings</button></div></div>
+  </section>
+  <section class="view" id="ai">
+    <div class="card" style="margin-bottom:14px"><div class="eyebrow">Digital Life Intelligence</div><h2 style="margin:5px 0">Your AI workspace</h2><p class="muted">A demonstration conversation interface. Replies in this prototype are sample responses, not a connected AI model.</p></div>
+    <div class="chatbox" id="chatbox"><div class="msg bot">Hello! I'm the Digital Life AI interface prototype. I can demonstrate how conversations may look in our future ecosystem. What would you like to explore?</div></div>
+    <form class="composer" id="chatForm"><input id="chatInput" placeholder="Message Digital Life AI…" autocomplete="off"><button class="primary">Send</button></form>
+    <div class="notice">Prototype notice: no message is sent to an AI service. A real AI connection will be added in a later development milestone.</div>
+  </section>
+  <section class="view" id="identity">
+    <div class="card"><div class="eyebrow">Digital Life Identity</div><div class="identity" style="margin:17px 0"><div class="idcircle">◎</div><div><h2 id="identityName" style="margin:0">Digital Citizen</h2><span class="pill">Prototype profile</span></div></div>
+    <div class="section-head"><h2>Identity details</h2></div>
+    <div class="memory-item"><span class="muted">Digital Life ID</span><strong id="fullId">DL-000001</strong></div>
+    <div class="memory-item"><span class="muted">Account type</span><strong>Demo user</strong></div>
+    <div class="memory-item"><span class="muted">Identity status</span><strong>Local preview</strong></div>
+    <div class="memory-item"><span class="muted">Authentication</span><strong>Not enabled</strong></div>
+    <div class="notice">This is a visual identity concept, not a verified identity or secure account. Do not enter passwords or sensitive personal information.</div></div>
+  </section>
+  <section class="view" id="memory">
+    <div class="card"><div class="eyebrow">Personalization</div><h2>Memory centre</h2><p class="muted">A preview of how users could manage information they choose to save for their AI experience.</p>
+      <form id="memoryForm" class="composer"><input id="memoryInput" placeholder="Add a sample preference…"><button class="primary">Add</button></form>
+      <div id="memoryList" style="margin-top:14px"><p class="muted">No sample preferences saved.</p></div>
+      <div class="notice">Demo memories are stored only in this browser. This is not secure cloud storage.</div>
+    </div>
+  </section>
+  <section class="view" id="settings">
+    <div class="card"><div class="eyebrow">Control centre</div><h2>Settings and privacy</h2>
+      <div class="setting"><div><strong>Display name</strong><div class="muted" style="font-size:12px">Change the name shown in this demo</div></div><button class="smallbtn" onclick="editName()">Edit</button></div>
+      <div class="setting"><div><strong>Local demo data</strong><div class="muted" style="font-size:12px">Clear the sample profile and memories from this browser</div></div><button class="smallbtn" onclick="clearDemo()">Clear</button></div>
+      <div class="setting"><div><strong>AI connection</strong><div class="muted" style="font-size:12px">Not connected in this prototype</div></div><span class="pill" style="background:#49351c;color:#f0cf83">Planned</span></div>
+      <div class="setting"><div><strong>Secure identity service</strong><div class="muted" style="font-size:12px">Backend authentication not yet implemented</div></div><span class="pill" style="background:#49351c;color:#f0cf83">Planned</span></div>
+    </div>
+  </section>
+  <div class="footer">DIGITAL LIFE ONE · EARLY INTERFACE PROTOTYPE · NOT FOR REAL ACCOUNTS OR TRANSACTIONS</div>
+</main>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let name=localStorage.getItem('dl_name')||'';
+let memories=JSON.parse(localStorage.getItem('dl_memories')||'[]');
+const demoId='DL-000001';
+function enterApp(){const v=$('displayName').value.trim()||'Digital Citizen';name=v;localStorage.setItem('dl_name',name);$('welcome').hidden=true;$('application').hidden=false;renderProfile();}
+function renderProfile(){const n=name||'Digital Citizen';$('greeting').textContent='Welcome, '+n+'. Your digital world starts here.';$('identityName').textContent=n;$('avatar').textContent=n.charAt(0).toUpperCase();$('shortId').textContent=demoId;$('fullId').textContent=demoId;renderMemories();}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));const titles={home:'Overview',ai:'AI Assistant',identity:'My Identity',memory:'Memory Centre',settings:'Settings'};$('pageTitle').textContent=titles[id]||'Digital Life';window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+$('chatForm').addEventListener('submit',e=>{e.preventDefault();const v=$('chatInput').value.trim();if(!v)return;addMessage(v,'user');$('chatInput').value='';setTimeout(()=>addMessage(sampleReply(v),'bot'),250);});
+function addMessage(t,c){const d=document.createElement('div');d.className='msg '+c;d.textContent=t;$('chatbox').appendChild(d);$('chatbox').scrollTop=$('chatbox').scrollHeight;}
+function sampleReply(v){return 'Thank you for exploring Digital Life. This prototype demonstrates the conversation experience. In the next engineering milestone, we will connect a real AI service through a secure backend. Your message was: “'+v+'”';}
+$('memoryForm').addEventListener('submit',e=>{e.preventDefault();const v=$('memoryInput').value.trim();if(!v)return;memories.push(v);localStorage.setItem('dl_memories',JSON.stringify(memories));$('memoryInput').value='';renderMemories();});
+function renderMemories(){$('memoryCount').textContent=memories.length+' item'+(memories.length===1?'':'s');const list=$('memoryList');list.innerHTML='';if(!memories.length){list.innerHTML='<p class="muted">No sample preferences saved.</p>';return;}memories.forEach((m,i)=>{const row=document.createElement('div');row.className='memory-item';const text=document.createElement('span');text.textContent=m;const btn=document.createElement('button');btn.className='smallbtn';btn.textContent='Delete';btn.onclick=()=>{memories.splice(i,1);localStorage.setItem('dl_memories',JSON.stringify(memories));renderMemories();};row.append(text,btn);list.appendChild(row);});}
+function editName(){const v=prompt('Enter a display name:',name);if(v&&v.trim()){name=v.trim();localStorage.setItem('dl_name',name);renderProfile();}}
+function clearDemo(){if(confirm('Clear this prototype profile and its local sample memories?')){localStorage.removeItem('dl_name');localStorage.removeItem('dl_memories');name='';memories=[];$('application').hidden=true;$('welcome').hidden=false;$('displayName').value='';}}
+if(name){$('welcome').hidden=true;$('application').hidden=false;renderProfile();}
+</script>
+</body>
+</html>
