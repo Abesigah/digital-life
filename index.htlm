@@ -50,7 +50,8 @@ main{padding:28px clamp(18px,4vw,55px);max-width:1450px;width:100%;margin:auto}.
       <div class="card"><div class="card-icon">◇</div><h3>Memory centre</h3><p>Review demo preferences stored locally.</p><div class="stat" id="memoryCount">0 items</div></div>
     </div>
     <div class="section-head"><h2>Your workspace</h2><span class="muted" style="font-size:12px">Prototype shortcuts</span></div>
-    <div class="two"><div class="card"><h3>Start a conversation</h3><p>Explore the AI interface and send a sample message.</p><button class="secondary" style="margin-top:14px" onclick="showView('ai')">Open AI assistant</button></div><div class="card"><h3>Identity and privacy</h3><p>See your profile and the current prototype limitations.</p><button class="secondary" style="margin-top:14px" onclick="showView('settings')">Review settings</button></div></div>
+    <div class="two"><div class="card"><h3>Start a conversation</h3><p>Explore the AI interface and send a sample message.</p><button class="secondary" style="margin-top:14px" onclick="showView('ai')">Open AI assistant</button>
+    <a href="hamloy.html" class="secondary" style="display:inline-block;margin-top:14px;padding:12px 18px;text-decoration:none;border-radius:8px;color:white;">Meet HAMLOY</a></div><div class="card"><h3>Identity and privacy</h3><p>See your profile and the current prototype limitations.</p><button class="secondary" style="margin-top:14px" onclick="showView('settings')">Review settings</button></div></div>
   </section>
   <section class="view" id="ai">
     <div class="card" style="margin-bottom:14px"><div class="eyebrow">Digital Life Intelligence</div><h2 style="margin:5px 0">Your AI workspace</h2><p class="muted">A demonstration conversation interface. Replies in this prototype are sample responses, not a connected AI model.</p></div>
