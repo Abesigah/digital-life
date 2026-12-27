@@ -140,7 +140,7 @@ footer {
 </footer>
 
 <script>
-function sendMessage() {
+async function sendMessage() {
   const input = document.getElementById("message");
   const chat = document.getElementById("chat");
   const message = input.value.trim();
@@ -153,20 +153,55 @@ function sendMessage() {
   chat.appendChild(userMessage);
 
   input.value = "";
+  input.disabled = true;
 
   const reply = document.createElement("div");
   reply.className = "message bot";
-  reply.textContent =
-    "Thank you for your message! I'm HAMLOY, and my real AI intelligence connection is our next development milestone. 🚀";
+  reply.textContent = "HAMLOY is thinking... 🧠";
   chat.appendChild(reply);
 
   chat.scrollTop = chat.scrollHeight;
-  input.focus();
+
+  try {
+    const response = await fetch(
+      "https://hamloy-api.hamphreyabesiga3.workers.dev/chat",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          message: message
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.details || data.error || "Request failed");
+    }
+
+    reply.textContent = data.reply || "HAMLOY returned an empty response.";
+
+  } catch (error) {
+    reply.textContent =
+      "Sorry, I couldn't connect right now. Please try again.";
+    console.error("HAMLOY error:", error);
+
+  } finally {
+    input.disabled = false;
+    input.focus();
+    chat.scrollTop = chat.scrollHeight;
+  }
 }
 
-document.getElementById("message").addEventListener("keydown",
+document.getElementById("message").addEventListener(
+  "keydown",
   function(event) {
-    if (event.key === "Enter") sendMessage();
+    if (event.key === "Enter") {
+      sendMessage();
+    }
   }
 );
 </script>
